@@ -54,7 +54,6 @@ int main()
     printf("\n=> 4. Adicionar livro");
     printf("\n=> ESCOLHA A OPCAO: ");
     scanf("%hd", &opcao);
-    printf("=============================================================================");
 
     switch (opcao)
     {

@@ -45,13 +45,17 @@ typedef struct livro
 void listarTodosOslivros(Livro livros[], int quantidade);
 void apresentarLivro(Livro livro);
 char* obterTipoLivro(Type tipo);
+char* obterTipoGenero(Subject genero);
+char* obterTipoIdioma(Language idioma);
 void organizarLivroPorCodigo(Livro livros[], int quantidade);
 void organizarLivroPorAnoPublicacao(Livro livros[], int quantidade);
 void organizarLivroPorTitulo(Livro livros[], int quantidade);
 void organizarLivroPorAutor(Livro livros[], int quantidade);
 // Pesquisar livros
-void pesquisarLivros(Livro livros[], int quantidade);
-// Consultar informação livro
-// void consultarLivros(Livro livros[], int quantidade);
-// Adicionar Livros
-// void adicionarLivros(Livro livros[], int quantidade);
+// void pesquisarLivros(Livro livros[], int quantidade);
+// void pesquisarLivros()
+// void pesquisarPorTitulo()
+// void pesquisarPorAutor()
+// void pesquisarPorTipo()
+// void pesquisarPorTipoETema()
+// int textoContem()

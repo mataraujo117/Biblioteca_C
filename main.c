@@ -63,6 +63,9 @@ int main()
     case 1:
         listarTodosOslivros(livros, quantidade);
         break;
+    case 2:
+        pesquisarLivros(livros, quantidade);
+        break;
     default:
         break;
     }

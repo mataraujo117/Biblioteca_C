@@ -52,10 +52,10 @@ void organizarLivroPorAnoPublicacao(Livro livros[], int quantidade);
 void organizarLivroPorTitulo(Livro livros[], int quantidade);
 void organizarLivroPorAutor(Livro livros[], int quantidade);
 // Pesquisar livros
-// void pesquisarLivros(Livro livros[], int quantidade);
-// void pesquisarLivros()
-// void pesquisarPorTitulo()
-// void pesquisarPorAutor()
-// void pesquisarPorTipo()
-// void pesquisarPorTipoETema()
-// int textoContem()
+int textoContem(const char *texto, const char *termo);
+void pesquisarPorAutor(Livro livros[], int quantidade, const char *termo);
+void pesquisarPorTitulo(Livro livros[], int quantidade, const char *termo);
+ void pesquisarPorTipo(Livro livros[], int quantidade, Type tipo);
+//
+void pesquisarLivros(Livro livros[], int quantidade);
+void pesquisarPorTipoETema(Livro livros[], int quantidade, Type tipo, Subject tema);

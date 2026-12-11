@@ -10,9 +10,10 @@ int main()
     // Declaração de um vetor do tipo Livro e tamanho 100 (tamanho não final, apenas para testes iniciais)
     Livro livros[100 + 1];
     short int quantidade = 0;
+    short int codigo;
 
     // Primeiro livro
-    livros[0].code = 0012;
+    livros[0].code = 12;
     livros[0].publishingYear = 1400;
     strcpy(livros[0].title, "ZO Principe");
     strcpy(livros[0].author, "Maquiavel");
@@ -22,7 +23,7 @@ int main()
     quantidade++;
 
     // Segundo livro
-    livros[1].code = 0045;
+    livros[1].code = 45;
     livros[1].publishingYear = 1984;
     strcpy(livros[1].title, "1984");
     strcpy(livros[1].author, "George Orwell");
@@ -32,7 +33,7 @@ int main()
     quantidade++;
 
     // Terceiro livro
-    livros[2].code = 0032;
+    livros[2].code = 32;
     livros[2].publishingYear = 1945;
     strcpy(livros[2].title, "The tiger");
     strcpy(livros[2].author, "Anthony");
@@ -65,6 +66,14 @@ int main()
         break;
     case 2:
         pesquisarLivros(livros, quantidade);
+        break;
+    case 3:
+        printf("Introduza o codigo do livro: ");
+        scanf("%hd", &codigo);
+        consultarInformacaoLivro(livros, quantidade, codigo);
+        break;
+    case 4:
+        adicionarLivro(livros, &quantidade, 101);
         break;
     default:
         break;

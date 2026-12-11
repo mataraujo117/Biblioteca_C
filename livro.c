@@ -429,3 +429,232 @@ void pesquisarLivros(Livro livros[], int quantidade)
 }
 
 //Consultar informaçao de um livro
+
+void consultarInformacaoLivro(Livro livros[], int quantidade, short int codigo)
+{
+    int indice = -1;
+    int opcao;
+
+    // Procurar livro pelo codigo
+    for (int i = 0; i < quantidade; i++)
+    {
+        if (livros[i].code == codigo)
+        {
+            indice = i;
+            break;
+        }
+    }
+
+    // Verificar se o livro existe
+    if (indice == -1)
+    {
+        printf("\nLivro nao encontrado!\n");
+        return;
+    }
+
+    // Menu de consulta
+    do
+    {
+        printf("\n===== CONSULTAR INFORMACAO =====\n");
+        printf("Livro: %s\n", livros[indice].title);
+        printf("--------------------------------\n");
+        printf("1. Titulo\n");
+        printf("2. Autor\n");
+        printf("3. Descricao\n");
+        printf("4. Editora\n");
+        printf("5. Tipo de livro\n");
+        printf("6. Idioma\n");
+        printf("7. Genero / Assunto\n");
+        printf("8. Ano de publicacao\n");
+        printf("9. Edicao\n");
+        printf("10. Ano da edicao\n");
+        printf("0. Voltar\n");
+        printf("--------------------------------\n");
+
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch (opcao)
+        {
+            case 1:
+                printf("Titulo: %s\n", livros[indice].title);
+                break;
+
+            case 2:
+                printf("Autor: %s\n", livros[indice].author);
+                break;
+
+            case 3:
+                printf("Descricao: %s\n", livros[indice].description);
+                break;
+
+            case 4:
+                printf("Editora: %s\n", livros[indice].publishingHouse);
+                break;
+
+            case 5:
+                printf("Tipo: %s\n", obterTipoLivro(livros[indice].bookType));
+                break;
+
+            case 6:
+                printf("Idioma: %s\n", obterTipoIdioma(livros[indice].language));
+                break;
+
+            case 7:
+                printf("Genero: %s\n", obterTipoGenero(livros[indice].genre));
+                break;
+
+            case 8:
+                printf("Ano de publicacao: %hd\n", livros[indice].publishingYear);
+                break;
+
+            case 9:
+                printf("Edicao: %hd\n", livros[indice].edition);
+                break;
+
+            case 10:
+                printf("Ano da edicao: %hd\n", livros[indice].editionYear);
+                break;
+
+            case 0:
+                printf("A voltar...\n");
+                break;
+
+            default:
+                printf("Opcao invalida!\n");
+        }
+
+    } while (opcao != 0);
+}
+
+//adicionar livro
+
+void adicionarLivro(Livro livros[], short int *quantidade, int capacidade)
+{
+    Livro novoLivro;
+    int codigoExiste;
+    int opcao;
+
+    // Verificar capacidade do array
+    if (*quantidade >= capacidade)
+    {
+        printf("\nBiblioteca cheia! Nao e possivel adicionar mais livros.\n");
+        return;
+    }
+
+    // Pedir codigo unico
+    do
+    {
+        codigoExiste = 0;
+
+        printf("\nIntroduza o codigo do livro: ");
+        scanf("%hd", &novoLivro.code);
+
+        for (int i = 0; i < *quantidade; i++)
+        {
+            if (livros[i].code == novoLivro.code)
+            {
+                codigoExiste = 1;
+                printf("Esse codigo ja existe! Tente novamente.\n");
+                break;
+            }
+        }
+
+    } while (codigoExiste == 1);
+
+    // Limpar buffer
+    while (getchar() != '\n');
+
+    // Dados textuais
+    printf("Titulo: ");
+    fgets(novoLivro.title, sizeof(novoLivro.title), stdin);
+    novoLivro.title[strcspn(novoLivro.title, "\n")] = '\0';
+
+    printf("Autor: ");
+    fgets(novoLivro.author, sizeof(novoLivro.author), stdin);
+    novoLivro.author[strcspn(novoLivro.author, "\n")] = '\0';
+
+    printf("Descricao: ");
+    fgets(novoLivro.description, sizeof(novoLivro.description), stdin);
+    novoLivro.description[strcspn(novoLivro.description, "\n")] = '\0';
+
+    printf("Editora: ");
+    fgets(novoLivro.publishingHouse, sizeof(novoLivro.publishingHouse), stdin);
+    novoLivro.publishingHouse[strcspn(novoLivro.publishingHouse, "\n")] = '\0';
+
+    // Ano de publicacao
+    printf("Ano de publicacao: ");
+    scanf("%hd", &novoLivro.publishingYear);
+
+    // Edicao
+    printf("Numero da edicao: ");
+    scanf("%hd", &novoLivro.edition);
+
+    printf("Ano da edicao: ");
+    scanf("%hd", &novoLivro.editionYear);
+
+    // Tipo de livro
+    do
+    {
+        printf("\n===== TIPO DE LIVRO =====\n");
+        printf("0. Romance\n");
+        printf("1. Ensaio\n");
+        printf("2. Poesia\n");
+        printf("3. Banda desenhada\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        if (opcao < 0 || opcao > 3)
+            printf("Opcao invalida!\n");
+
+    } while (opcao < 0 || opcao > 3);
+
+    novoLivro.bookType = (Type)opcao;
+
+    // Idioma
+    do
+    {
+        printf("\n===== IDIOMA =====\n");
+        printf("0. Portugues\n");
+        printf("1. Estrangeiro\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        if (opcao < 0 || opcao > 1)
+            printf("Opcao invalida!\n");
+
+    } while (opcao < 0 || opcao > 1);
+
+    novoLivro.language = (Language)opcao;
+
+    // Genero / Assunto
+    do
+    {
+        printf("\n===== GENERO / ASSUNTO =====\n");
+        printf("0. Romance\n");
+        printf("1. Ficcao cientifica\n");
+        printf("2. Terror\n");
+        printf("3. Misterio\n");
+        printf("4. Historia\n");
+        printf("5. Filosofia\n");
+        printf("6. Direito\n");
+        printf("7. Politica\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        if (opcao < 0 || opcao > 7)
+            printf("Opcao invalida!\n");
+
+    } while (opcao < 0 || opcao > 7);
+
+    novoLivro.genre = (Subject)opcao;
+
+    // Guardar livro no array
+    livros[*quantidade] = novoLivro;
+
+    // Atualizar quantidade
+    (*quantidade)++;
+
+    printf("\nLivro adicionado com sucesso!\n");
+    apresentarLivro(novoLivro);
+}
